@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f3e9">
+  <meta name="description" content="Invente um ritmo de três palmas, ensine à telinha ESP32 e use o som das suas mãos pra trancar o Mac. Experimente o ritmo aqui.">
+  <meta property="og:title" content="Tranca na Palma"><meta property="og:description" content="Você inventa o ritmo. A telinha escuta. O Mac tranca. Experimente três batidas no simulador.">
+  <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://resolvicomai.github.io/tranca-na-palma/assets/capa.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Tranca na Palma · ESP32 + Mac</title>
+  <link rel="icon" href="assets/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/pagina.css"><script defer src="assets/ritmo.js"></script><script defer src="assets/placa.js"></script>
+</head>
+<body>
+<a class="salto" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="wrap faixa">
+  <a href="./" class="marca"><img alt="" src="assets/marca.svg" width="35" height="35">Tranca na Palma</a>
+  <nav aria-label="Navegação"><a href="#bancada">Na bancada</a><a href="#usb">Ajuda com USB</a><a class="repo" href="https://github.com/resolvicomai/tranca-na-palma">GitHub <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="conteudo">
+<div class="hero wrap">
+  <div class="chamada"><p class="kicker"><i></i> ESP32-S3 <b>×</b> macOS</p>
+    <h1>Tranca<br>na <em>Palma<span>.</span></em></h1>
+    <p class="intro">Invente um ritmo de três palmas. A telinha aprende e, quando você repete, o Mac bloqueia a tela.</p>
+    <div class="acoes"><a class="botao principal" href="instalar/">Instalar na placa <span aria-hidden="true">↗</span></a><a class="link" href="#mac">Já gravei a minha <span aria-hidden="true">↓</span></a></div>
+  </div>
+  <section class="aparelho" id="simulador" aria-labelledby="tit-demo">
+    <div class="cab"><h2 id="tit-demo">Simulador de ritmo</h2><span class="placa-id">SEM MICROFONE</span></div>
+    <div class="visor" id="visor">
+      <div class="visor-top"><span id="modo">RITMO DE EXEMPLO</span><span id="contador">3 / 3</span></div>
+      <div class="osciloscopio"><canvas id="sinal" width="850" height="210" aria-hidden="true"></canvas><span class="cadeado" aria-hidden="true"></span></div>
+      <div class="medida" id="medida">0,32 s <span>·</span> 0,70 s</div>
+    </div>
+    <p id="feedback" role="status" aria-live="polite">Toque três vezes no botão e invente seu ritmo.</p>
+    <div class="teclas"><button class="pad" id="bater" type="button"><span aria-hidden="true">✳</span> Bater palma</button><button id="ouvir" type="button" title="Ouvir as três batidas">Ouvir exemplo</button><button id="limpar" type="button" disabled>Recomeçar</button></div>
+    <noscript>Ative o JavaScript para experimentar o ritmo.</noscript>
+  </section>
+</div>
+<section class="bancada" id="bancada"><div class="wrap">
+  <p class="kicker"><i></i> NA BANCADA</p><h2 class="secao">Da mão pra placa.</h2>
+  <div class="passos">
+    <article class="passo placa-info"><div class="peca"><img src="assets/placa.svg" alt="Frente da ES3C28P. A entrada USB-C fica embaixo e o pequeno furo MIC fica no alto à direita."><span>MIC <b aria-hidden="true">↙</b></span></div><div><h3>Separe a telinha</h3><p>Use a <strong>ES3C28P de 2,8″ com toque</strong> e um cabo USB-C que passe dados. Procure a marca MIC com a entrada do cabo virada pra baixo. Você vai usar só a placa e o cabo.</p><button class="ver-placa" id="abrir-lupa" hidden>Girar e ampliar a placa <span aria-hidden="true">↗</span></button><noscript><a href="https://www.lcdwiki.com/2.8inch_ESP32-S3_Display">Ver fotos do fabricante ↗</a></noscript></div></article>
+    <article class="passo"><h3>Guarde o que veio nela</h3><p>No Chrome do computador, abra o instalador e escolha a telinha. Ele lê a memória e confere a cópia. Guarde o arquivo inteiro no seu computador. É com ele que você consegue voltar ao programa anterior.</p><a href="instalar/">Abrir o instalador →</a></article>
+    <article class="passo"><h3>Ensine o ritmo</h3><p>Depois da gravação, abra o app no Mac e clique em <strong>Ensinar meu ritmo</strong>. Experimente duas palmas próximas, uma pausa maior e a última palma. Espere aparecer <strong>RITMO SALVO</strong> na telinha.</p><a href="#mac">Preparar o Mac ↓</a></article>
+  </div>
+</div></section>
+<section id="mac" class="guia wrap"><div><p class="kicker"><i></i> NO MAC</p><h2 class="secao">O primeiro acerto.</h2><p>A placa ouve assim que recebe energia. O app recebe o sinal pelo cabo e mostra se você acertou.</p><a class="botao principal" href="downloads/Tranca-na-Palma-macOS.zip" download>Baixar o app para Mac <span aria-hidden="true">↓</span></a><small>macOS 14 ou mais recente · Intel e Apple Silicon</small></div>
+  <div class="roteiro"><h3>Comece com a tela aberta</h3><p>Descompacte o ZIP, mova o app pra pasta Aplicativos e abra. Se o navegador ainda estiver usando a placa, desconecte pelo instalador ou feche a aba.</p>
+    <p>Escolha <strong>Testar sem trancar</strong>. Fale como se estivesse gravando. Tente o ritmo invertido e depois o ritmo que você ensinou. Procure <strong>ACERTOU</strong> só no último.</p>
+    <details><summary>Fazer o Mac bloquear de verdade</summary><p>Abra <strong>Atalhos</strong>, clique em <strong>+</strong> e adicione a ação <strong>Bloquear Tela</strong>. Dê ao atalho o nome exato <strong>Trancar e apagar a tela (Mac)</strong>. No app Tranca na Palma, clique em <strong>Ativar bloqueio</strong> e confirme. Pra destrancar, use o jeito de sempre do seu Mac.</p></details>
+    <details><summary>O macOS pediu pra confirmar o app</summary><p>O ZIP leva uma assinatura local, sem notarização da Apple. Se preferir compilar no seu Mac, as instruções acompanham o código. Para abrir a versão baixada, confira a origem e siga a orientação da Apple para um app específico.</p><p><a href="https://github.com/resolvicomai/tranca-na-palma/tree/main/macos">Ver o código do app ↗</a> · <a href="https://support.apple.com/pt-br/102445">Ver orientação da Apple ↗</a></p></details>
+  </div>
+</section>
+<section class="suporte" id="usb"><div class="wrap suporte-int"><div><p class="kicker"><i></i> CONEXÃO USB</p><h2 class="secao">A leitura parou?</h2></div><div><p>Se aparecer <strong lang="en">No serial data received</strong> enquanto a cópia está sendo feita, o programa que estava na placa continua lá. No app do Mac, clique em <strong>Liberar USB</strong>, feche outras abas que usam a placa e reconecte o cabo.</p><p>Se o erro voltar, use o gravador oficial da Espressif pelo Terminal. Esse foi o caminho que completou a cópia e a gravação numa ES3C28P real.</p><a class="link" href="https://github.com/resolvicomai/tranca-na-palma/blob/main/ferramentas/README.md">Abrir o passo a passo do Terminal ↗</a></div></div></section>
+<dialog id="lupa" aria-labelledby="titulo-lupa">
+  <div class="lupa-cab"><h2 id="titulo-lupa">Qual lado estou vendo?</h2><button id="fechar-lupa" aria-label="Fechar a vista da placa" autofocus>Fechar ×</button></div>
+  <div class="lupa-mesa" id="mesa"><div class="peca-3d" id="giro"><img class="frente" src="assets/placa.svg" alt="Frente da ES3C28P, conector USB-C para baixo."><img class="verso" src="assets/verso.svg" alt="Verso da ES3C28P, com RESET à esquerda e BOOT à direita do USB-C."></div></div>
+  <p id="posicao" aria-live="polite">Frente. Com o USB-C pra baixo, o microfone fica no alto à direita, junto da marca MIC.</p>
+  <div class="controles-lupa"><button id="virar">Girar a placa</button><button id="comparar" aria-pressed="false">Comparar os lados</button></div>
+  <p class="legenda-lupa">Desenho da ES3C28P. O tamanho na tela varia. <a href="https://www.lcdwiki.com/2.8inch_ESP32-S3_Display">Ver fotos do fabricante ↗</a></p>
+</dialog></main>
+<footer class="wrap rodape"><span><img alt="" src="assets/marca.svg" width="25" height="25"> Tranca na Palma</span><a href="https://github.com/resolvicomai/tranca-na-palma">Código do projeto ↗</a></footer>
+</body></html>

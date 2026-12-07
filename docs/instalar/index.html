@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#16271f">
+<title>Preparar a placa · Tranca na Palma</title>
+<link rel="stylesheet" href="instalar.css">
+<script defer src="vendor/esptool.js"></script>
+<script defer src="vendor/md5.js"></script>
+<script defer src="gravador.js"></script>
+</head>
+<body>
+<nav aria-label="Voltar"><a href="../">← Tranca na Palma</a></nav>
+<main>
+<header>
+<h1>Preparar a placa</h1>
+<p>Separe a telinha de 2,8″ e um cabo USB-C de dados. Você vai guardar o que já está nela antes de instalar o programa das palmas.</p>
+</header>
+<noscript><p>Ative o JavaScript no navegador ou use o <a href="../#usb">método pelo Terminal</a>.</p></noscript>
+<div class="layout">
+<div class="steps">
+<section aria-labelledby="qual">
+<h2 id="qual"><span class="n">1</span> Conecte a telinha</h2>
+<p>Procure <strong>ES3C28P</strong> na embalagem ou no pedido. É o modelo com toque. A ES3N28P tem quase a mesma aparência. <a href="https://www.lcdwiki.com/2.8inch_ESP32-S3_Display">Comparar com as fotos do fabricante</a>.</p>
+<p>Deixe só essa placa ligada ao Mac. Feche o app das palmas e qualquer outra aba que esteja usando a placa.</p>
+<label class="check"><input type="checkbox" id="modelo"> <span>Conferi que a minha é a <strong>ES3C28P</strong> com toque.</span></label>
+<div class="actions"><button id="conectar" disabled>Escolher porta USB</button><button id="sair" class="secondary" disabled>Soltar a porta</button></div>
+</section>
+<section aria-labelledby="copiar">
+<h2 id="copiar"><span class="n">2</span> Guarde o programa atual</h2>
+<p>Clique em <strong>Ler a placa</strong>. Quando a leitura terminar, salve a cópia numa pasta sua. O arquivo ocupa 16 MiB e pode conter configurações pessoais. Guarde com o nome sugerido, sem compartilhar.</p>
+<div class="actions"><button id="ler" disabled>Ler a placa</button><button id="salvar" disabled>Salvar cópia</button></div>
+<details><summary>Já tenho a cópia desta placa</summary>
+<p>Selecione o arquivo original salvo pelo gravador. Ele é conferido aqui, no seu Mac.</p>
+<label for="arquivo">Cópia completa (.bin)</label>
+<input type="file" id="arquivo" accept=".bin,application/octet-stream" disabled>
+</details>
+</section>
+<section aria-labelledby="trocar">
+<h2 id="trocar"><span class="n">3</span> Instale o Tranca na Palma</h2>
+<p>O botão troca o programa da telinha e zera qualquer ritmo ensinado antes. Deixe o cabo conectado até aparecer “Programa instalado e conferido”.</p>
+<button id="gravar" disabled>Instalar na placa</button>
+<details>
+<summary>Quero voltar ao programa anterior</summary>
+<p>Use a cópia da própria placa no passo 2 e confirme a restauração. Ela substitui todo o conteúdo da memória.</p>
+<div id="recuperacao" hidden><label class="check"><input type="checkbox" id="interrompida" disabled><span>Uma restauração foi interrompida e conferi que escolhi a cópia original desta telinha.</span></label></div>
+<button id="restaurar" class="secondary" disabled>Restaurar minha cópia</button>
+</details>
+</section>
+</div>
+<aside>
+<div class="painel">
+<h2>Como está a placa</h2>
+<p id="status" role="status" aria-live="polite">Comece conferindo o modelo no passo 1.</p>
+<div id="medidor" hidden><progress id="barra" max="100" value="0" aria-label="Progresso da operação"></progress><span id="porcento">0%</span></div>
+<a id="continuar" class="proximo" href="../#mac" hidden>Continuar no Mac →</a>
+</div>
+<details class="ajuda"><summary>A porta sumiu ou a leitura parou</summary>
+<p>Feche o app que usa a placa. Tire e recoloque o cabo. No Chrome do Mac, escolha a porta “USB JTAG/serial debug unit” ou “Espressif”.</p>
+<p>Se a porta ainda não aparecer, com o cabo ligado, segure <strong>BOOT</strong>, aperte e solte <strong>RESET</strong> e solte <strong>BOOT</strong>. Tente escolher a porta de novo.</p>
+<p>Se a falha voltar, use o <a href="../#usb">gravador oficial pelo Terminal</a>. Guarde a cópia que já salvou.</p>
+</details>
+</aside>
+</div>
+</main>
+<footer><a href="../">Voltar ao projeto</a> <a href="vendor/creditos.txt">Créditos do gravador</a></footer>
+</body>
+</html>

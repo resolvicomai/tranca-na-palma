@@ -1,0 +1,16 @@
+.DS_Store
+._*
+.env
+.env.*
+*.log
+*.pem
+*.key
+*.part
+original-*.bin
+backup*/
+copias*/
+.venv/
+__pycache__/
+firmware/build/
+firmware/sdkconfig
+macos/*.zip

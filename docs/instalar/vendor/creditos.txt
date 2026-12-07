@@ -1,0 +1,21 @@
+Ferramentas do instalador USB
+
+esptool-js 0.7.1, Espressif. O pacote do navegador foi adaptado apenas para expor ESPLoader e Transport sem um servidor de módulos.
+https://github.com/espressif/esptool-js
+Licença: licencas/esptool-js-0.7.1.txt
+
+O pacote inclui pako 2.1.0 com partes de zlib, e atob-lite 2.0.0.
+https://github.com/nodeca/pako
+https://github.com/hughsk/atob-lite
+Licenças: licencas/pako-2.1.0.txt, licencas/zlib.txt e licencas/atob-lite-2.0.0.txt
+
+js-md5, pacote 0.8.3, Chen Yi-Cyuan.
+https://github.com/emn178/js-md5
+Licença: licencas/js-md5-0.8.3.txt
+
+O fluxo de leitura por USB segue o protocolo do fabricante.
+https://docs.espressif.com/projects/esptool/en/latest/esp32s3/advanced-topics/serial-protocol.html
+
+Os programas temporários usados para ler a memória coincidem com os do esp-flasher-stub 1.2.2 (Espressif), incluídos no pacote do navegador.
+https://github.com/espressif/esp-flasher-stub/releases/tag/v1.2.2
+Licença MIT incluída em licencas/esp-flasher-stub-1.2.2-MIT.txt
