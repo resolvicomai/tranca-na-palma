@@ -39,7 +39,7 @@ Estalos, uma batida na mesa e alguns sons da fala também podem disparar o detec
 
 ## O que foi conferido
 
-Uma ES3C28P recebeu a imagem pela ferramenta oficial da Espressif. Depois de reiniciar, o código lido de volta coincidiu com a imagem distribuída. Só a região que guarda configurações mudou. A placa respondeu pelo USB e emitiu eventos de palma. O treino com a pessoa falando e o bloqueio de ponta a ponta ainda precisam de teste na bancada.
+Uma ES3C28P recebeu a imagem pela ferramenta oficial da Espressif. Depois de reiniciar, o código lido de volta coincidiu com a imagem distribuída. Só a região que guarda configurações mudou. A placa respondeu pelo USB e emitiu eventos de palma. Em 7 de dezembro de 2026, com essa imagem e a versão anterior do app do Mac, ela aprendeu um ritmo de três estalos de dedo, recusou um ritmo diferente e fez o Mac bloquear a tela quando o certo se repetiu. O treino com a pessoa falando ainda precisa de teste na bancada.
 
 ## Componentes de terceiros
 

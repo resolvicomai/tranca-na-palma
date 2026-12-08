@@ -30,12 +30,18 @@ Invente um ritmo de três palmas. Uma telinha ESP32 aprende as pausas e avisa o 
 
 ## O que já foi testado
 
+O bloqueio funcionou de ponta a ponta em 7 de dezembro de 2026, com **estalos de dedo**. A placa aprendeu um ritmo de três estalos e recusou um ritmo diferente. Quando o certo se repetiu, ela mostrou **ACERTOU** e o Mac bloqueou a tela. A imagem na placa era a mesma que está aqui pra baixar. No Mac rodava a versão anterior do app, que se chamava Palmas na bancada.
+
 A ferramenta da Espressif gravou a imagem em uma ES3C28P real. A cópia de segurança foi conferida contra a memória. Depois de reiniciar, a placa respondeu pelo USB e emitiu eventos de palma. O código lido de volta bateu com a imagem distribuída.
 
-A instalação e a restauração pelo navegador foram testadas com uma porta simulada. O treino com alguém falando e o bloqueio de ponta a ponta ainda precisam de ensaio na bancada. Estalos e batidas na mesa podem se parecer com palmas.
+O app que está aqui pra baixar foi testado com portas simuladas. A instalação e a restauração pelo navegador, também. Falta ensaiar esses três com a placa ligada, e falta o treino com alguém falando. Estalos e batidas na mesa podem se parecer com palmas.
 
 ## Arquivos e créditos
 
 Os downloads públicos são o [programa que vai na placa](docs/downloads/tranca-na-palma.bin) e o [app do Mac](docs/downloads/Tranca-na-Palma-macOS.zip). Os [resumos SHA-256](docs/downloads/SHA256SUMS.txt) permitem conferir se uma cópia baixou inteira. O backup de cada placa pertence à pessoa que o salvou e pode conter configurações particulares. Guarde-o fora do repositório.
 
 Os componentes de terceiros têm avisos próprios. [Firmware](firmware/TERCEIROS.md) · [Gravador USB](docs/instalar/vendor/creditos.txt) · [Archivo Black](docs/assets/ArchivoBlack-OFL.txt) · [Barlow](docs/assets/Barlow-OFL.txt).
+
+## Licença
+
+O código do projeto está sob a [licença MIT](LICENSE). Você pode usar, mudar e distribuir, desde que o aviso de autoria e o texto da licença vão junto. Os componentes de terceiros listados acima seguem as licenças deles.
